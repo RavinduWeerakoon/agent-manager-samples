@@ -1,0 +1,43 @@
+name: Sample MCP Server Checks
+on:
+  pull_request:
+    paths:
+      - 'sample-mcp-server/**'
+      - '.github/workflows/sample-mcp-server-checks.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sample-mcp-server-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Test and image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sample-mcp-server
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Test
+        run: python -m pytest -v tests
+      - name: Build the image and check it serves
+        run: |
+          docker build -t sample-mcp-server:ci .
+          docker run -d --name sample-mcp-server -p 3001:3001 sample-mcp-server:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:3001/health && exit 0
+            sleep 1
+          done
+          docker logs sample-mcp-server
+          exit 1

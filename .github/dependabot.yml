@@ -24,6 +24,7 @@ updates:
       - "/insurance-support-agent/mcp-server"
       - "/it-helpdesk-agent"
       - "/manual-instrumentation-agent"
+      - "/sample-mcp-server"
     patterns: ["*"]
     multi-ecosystem-group: "sample-dependencies"
     # The OpenTelemetry SQLAlchemy instrumentor supports only < 2.1.0.
@@ -59,5 +60,6 @@ updates:
       - "/dotnet-agent"
       - "/insurance-support-agent/agent"
       - "/insurance-support-agent/mcp-server"
+      - "/sample-mcp-server"
     patterns: ["*"]
     multi-ecosystem-group: "sample-dependencies"

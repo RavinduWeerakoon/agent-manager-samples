@@ -12,3 +12,4 @@ This repository contains a collection of sample projects ready to deploy in WSO2
 - [it-helpdesk-agent](./it-helpdesk-agent/README.md)
 - [leave-assistant-agent](./leave-assistant-agent/README.md)
 - [manual-instrumentation-agent](./manual-instrumentation-agent/README.md)
+- [sample-mcp-server](./sample-mcp-server/README.md)
